@@ -51,7 +51,7 @@ def Xform "root" (
     }
 
     def "warehouse_with_forklifts" (
-        prepend payload = @https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/6.0/Isaac/Environments/Simple_Warehouse/warehouse_with_forklifts.usd@
+        prepend payload = @https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/6.2/Isaac/Environments/Simple_Warehouse/warehouse_with_forklifts.usd@
     )
     {
         over "Forklift" (

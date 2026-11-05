@@ -167,7 +167,7 @@ def Xform "World"
     }
 
     def "warehouse_multiple_shelves" (
-        prepend payload = @https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/6.0/Isaac/Environments/Simple_Warehouse/warehouse_multiple_shelves.usd@
+        prepend payload = @https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/6.2/Isaac/Environments/Simple_Warehouse/warehouse_multiple_shelves.usd@
     )
     {
         double3 xformOp:translate = (-1.5, 0, 0)
