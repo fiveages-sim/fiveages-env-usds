@@ -50,10 +50,17 @@ def Xform "root" (
     {
     }
 
+    # Payload is attached at stage-open by mount_asset_root.py via get_assets_root_path()
+    # (ISAACSIM_ASSET_REGION_PROFILE / ISAACSIM_ASSET_ROOT). Do not hardcode S3 URLs here.
     def "warehouse_with_forklifts" (
-        prepend payload = @https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/6.2/Isaac/Environments/Simple_Warehouse/warehouse_with_forklifts.usd@
+        prepend apiSchemas = ["OmniScriptingAPI"]
+        customData = {
+            string fasim_asset_root_rel_path = "Isaac/Environments/Simple_Warehouse/warehouse_with_forklifts.usd"
+        }
     )
     {
+        uniform asset[] omni:scripting:scripts = [@./mount_asset_root.py@]
+
         over "Forklift" (
             active = false
         )
