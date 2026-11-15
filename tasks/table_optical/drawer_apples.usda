@@ -201,7 +201,7 @@ def Xform "World"
     }
 
     def "apple_03" (
-        prepend payload = @https://omniverse-content-staging.s3-us-west-2.amazonaws.com/Assets/Isaac/6.0/Isaac/SimReady/Residential/Kitchen/Food/Fruit/Apple_A01/sm_apple_a01_01.usd@
+        prepend payload = @../../moveable/fruits/simready_apple.usda@
     )
     {
         quatf xformOp:orient = (1, 0, 0, 0)
@@ -218,7 +218,7 @@ def Xform "World"
     }
 
     def "apple_01" (
-        prepend payload = @https://omniverse-content-staging.s3-us-west-2.amazonaws.com/Assets/Isaac/6.0/Isaac/SimReady/Residential/Kitchen/Food/Fruit/Apple_A01/sm_apple_a01_01.usd@
+        prepend payload = @../../moveable/fruits/simready_apple.usda@
     )
     {
         quatf xformOp:orient = (1, 0, 0, 0)
@@ -235,7 +235,7 @@ def Xform "World"
     }
 
     def "apple_02" (
-        prepend payload = @https://omniverse-content-staging.s3-us-west-2.amazonaws.com/Assets/Isaac/6.0/Isaac/SimReady/Residential/Kitchen/Food/Fruit/Apple_A01/sm_apple_a01_01.usd@
+        prepend payload = @../../moveable/fruits/simready_apple.usda@
     )
     {
         quatf xformOp:orient = (1, 0, 0, 0)

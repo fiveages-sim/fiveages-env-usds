@@ -20,5 +20,6 @@
 
 | 本仓库路径 / 资产类型 | 来源 | 说明 |
 |----------------------|----------|------|
-| `moveable/fruits/` 等水果相关 USD | [Galaxea_Lab](https://github.com/userguide-galaxea/galaxea_lab) | `userguide-galaxea/galaxea_lab` |
+| `moveable/fruits/*.usd`（Galaxea 本地水果） | [Galaxea_Lab](https://github.com/userguide-galaxea/galaxea_lab) | `userguide-galaxea/galaxea_lab` |
+| `moveable/fruits/simready_*.usda`（Isaac SimReady 水果） | Isaac SimReady Fruit | 经 `mount_asset_root.py` + `get_assets_root_path()` 解析，支持 `./run.sh --asset-region china`；勿写死美西 S3。Apple 在国内 6.2 缺失时回退 6.1/6.0 |
 | `articulation/drawer/` 等抽屉相关资产 | [Lightwheel · LeRobot Assets](https://lightwheel.ai/assets-type-content?type=LeRobotAssets) | 自 Lightwheel 官网「LeRobot Assets」等类别中下载（含 Kitchen 等可交互场景部件） |

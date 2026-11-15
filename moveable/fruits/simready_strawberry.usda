@@ -1,0 +1,21 @@
+#usda 1.0
+(
+    defaultPrim = "strawberry"
+    metersPerUnit = 1
+    upAxis = "Z"
+    doc = """Isaac SimReady Strawberry_A01 via get_assets_root_path (china/us).
+
+Do not hardcode omniverse-content / S3 URLs here.
+"""
+)
+
+def Xform "strawberry" (
+    prepend apiSchemas = ["OmniScriptingAPI"]
+    customData = {
+        string fasim_asset_root_rel_path = "Isaac/SimReady/Residential/Kitchen/Food/Fruit/Strawberry_A01/sm_food_produce_strawberry_a01_01.usd"
+        string[] fasim_asset_root_version_fallbacks = ["6.1", "6.0"]
+    }
+)
+{
+    uniform asset[] omni:scripting:scripts = [@./mount_asset_root.py@]
+}

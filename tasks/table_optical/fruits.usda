@@ -52,7 +52,7 @@ def Xform "World"
     }
 
     def "apple" (
-        prepend payload = @https://omniverse-content-staging.s3-us-west-2.amazonaws.com/Assets/Isaac/6.0/Isaac/SimReady/Residential/Kitchen/Food/Fruit/Apple_A01/sm_apple_a01_01.usd@
+        prepend payload = @../../moveable/fruits/simready_apple.usda@
     )
     {
         quatf xformOp:orient = (1, 0, 0, 0)
@@ -111,7 +111,7 @@ def Xform "World"
     }
 
     def "lime" (
-        prepend payload = @https://omniverse-content-staging.s3-us-west-2.amazonaws.com/Assets/Isaac/6.0/Isaac/SimReady/Residential/Kitchen/Food/Fruit/Lime_A02/sm_food_produce_lime_a02_01.usd@
+        prepend payload = @../../moveable/fruits/simready_lime_a02.usda@
     )
     {
         quatf xformOp:orient = (1, 0, 0, 0)
@@ -150,6 +150,59 @@ def Xform "World"
                 }
             }
         }
+    }
+
+    def "banana" (
+        prepend payload = @../../moveable/fruits/simready_banana.usda@
+    )
+    {
+        quatf xformOp:orient = (1, 0, 0, 0)
+        float3 xformOp:scale = (1, 1, 1)
+        double3 xformOp:translate = (-0.06, 0.10, 0.90)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+    }
+
+    def "pear" (
+        prepend payload = @../../moveable/fruits/simready_pear.usda@
+    )
+    {
+        quatf xformOp:orient = (1, 0, 0, 0)
+        float3 xformOp:scale = (1, 1, 1)
+        double3 xformOp:translate = (0.18, -0.02, 0.90)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+    }
+
+    def "strawberry" (
+        prepend payload = @../../moveable/fruits/simready_strawberry.usda@
+    )
+    {
+        quatf xformOp:orient = (1, 0, 0, 0)
+        float3 xformOp:scale = (1, 1, 1)
+        double3 xformOp:translate = (0.05, -0.12, 0.88)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+    }
+
+    def "bowl" (
+        prepend payload = @../../moveable/tableware/ycb_bowl.usda@
+    )
+    {
+        # YCB Axis_Aligned mesh height along Y → Rx-90 for Z-up (opening up).
+        # Keep scale=1; Metrics Assembler already applies cm→m unitsResolve.
+        quatf xformOp:orient = (0.70710677, -0.70710677, 0, 0)
+        float3 xformOp:scale = (1, 1, 1)
+        # Away from UR5e/CR5 base at x≈-0.4; near fruit cluster / shelf side.
+        double3 xformOp:translate = (0.22, 0.14, 0.88)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+    }
+
+    def "mug" (
+        prepend payload = @../../moveable/tableware/ycb_mug.usda@
+    )
+    {
+        quatf xformOp:orient = (0.70710677, -0.70710677, 0, 0)
+        float3 xformOp:scale = (1, 1, 1)
+        double3 xformOp:translate = (0.28, -0.16, 0.89)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
     }
 }
 
