@@ -7,8 +7,8 @@
                 double radius = 5
             }
             dictionary Perspective = {
-                double3 position = (4.369275639662473, 1.873456013642091, 4.518701196460158)
-                double3 target = (-7.971320323834118, -4.3983317906415325, -7.646253304060352)
+                double3 position = (1.7479171486931275, 0.5412185542075493, 1.9346520252109112)
+                double3 target = (-7.9713203238341235, -4.398331790641535, -7.646253304060354)
             }
             dictionary Right = {
                 double3 position = (0, -5, 0)
@@ -25,6 +25,8 @@
             }
             dictionary "/World/NaturalBostonRoundBottle_A01_PR_NVD_01" = {
             }
+            dictionary "/World/bowl" = {
+            }
             dictionary "/World/default_environment/EastRural_Table/Apple" = {
             }
             dictionary "/World/default_environment/EastRural_Table/Billiard_CueStick" = {
@@ -33,10 +35,12 @@
             }
             dictionary "/World/default_environment/RubixCube" = {
             }
+            dictionary "/World/mug" = {
+            }
             int version = 1
         }
         dictionary omni_layer = {
-            string authoring_layer = "./dexhand_o7_new.usda"
+            string authoring_layer = "./epmty.usda"
             dictionary locked = {
             }
             dictionary muteness = {
@@ -104,7 +108,10 @@ def Xform "World"
             }
 
             def "sm_apple_a01_01" (
-                prepend payload = @../../moveable/fruits/simready_apple.usda@
+                prepend payload = [
+                    @../../moveable/fruits/simready_apple.usda@,
+                    @https://assets.simready.cn/Assets/Isaac/6.1/Isaac/SimReady/Residential/Kitchen/Food/Fruit/Apple_A01/sm_apple_a01_01.usd@
+                ]
             )
             {
                 quatf xformOp:orient = (1, 0, 0, 0)
@@ -114,7 +121,10 @@ def Xform "World"
             }
 
             def "sm_food_produce_banana_a01_01" (
-                prepend payload = @../../moveable/fruits/simready_banana.usda@
+                prepend payload = [
+                    @../../moveable/fruits/simready_banana.usda@,
+                    @https://assets.simready.cn/Assets/Isaac/6.2/Isaac/SimReady/Residential/Kitchen/Food/Fruit/Banana_A01/sm_food_produce_banana_a01_01.usd@
+                ]
             )
             {
                 quatf xformOp:orient = (1, 0, 0, 0)
@@ -124,7 +134,10 @@ def Xform "World"
             }
 
             def "sm_food_produce_lime_a01_01" (
-                prepend payload = @../../moveable/fruits/simready_lime_a01.usda@
+                prepend payload = [
+                    @../../moveable/fruits/simready_lime_a01.usda@,
+                    @https://assets.simready.cn/Assets/Isaac/6.2/Isaac/SimReady/Residential/Kitchen/Food/Fruit/Lime_A01/sm_food_produce_lime_a01_01.usd@
+                ]
             )
             {
                 quatf xformOp:orient = (1, 0, 0, 0)
@@ -182,6 +195,40 @@ def Xform "World"
                 }
             }
         }
+    }
+
+    def "bowl" (
+        prepend payload = [
+            @../../moveable/tableware/ycb_bowl.usda@,
+            @https://assets.simready.cn/Assets/Isaac/6.2/Isaac/Props/YCB/Axis_Aligned/024_bowl.usd@
+        ]
+    )
+    {
+        quatf xformOp:orient = (0.70710677, -0.70710677, 0, 0)
+        float3 xformOp:scale = (1, 1, 1)
+        double3 xformOp:translate = (0.901, 0.075, 0.762)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+        over "_24_bowl"
+        {
+            quatf xformOp:orient = (1, 0, 0, 0)
+            float3 xformOp:scale = (0.01, 0.01, 0.01)
+            double3 xformOp:translate = (-0.09249169048265016, -0.0731968449507403, 0.0775126686001752)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+        }
+    }
+
+    def "mug" (
+        prepend payload = [
+            @../../moveable/tableware/ycb_mug.usda@,
+            @https://assets.simready.cn/Assets/Isaac/6.2/Isaac/Props/YCB/Axis_Aligned/025_mug.usd@
+        ]
+    )
+    {
+        quatf xformOp:orient = (0.70710677, -0.70710677, 0, 0)
+        float3 xformOp:scale = (1, 1, 1)
+        double3 xformOp:translate = (0.789445281889286, -0.18499999999999456, 0.8540320378394698)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
     }
 }
 
@@ -254,7 +301,7 @@ def "Render" (
                 token omni:rtx:wireframe:mode
                 rel orderedVars = </Render/Vars/LdrColor>
                 custom bool overrideClipRange = 0
-                uniform int2 resolution = (949, 577)
+                uniform int2 resolution = (1015, 632)
             }
 
             def RenderProduct "Replicator" (
@@ -319,10 +366,10 @@ over "OmniverseKit_Persp" (
     float exposure:time = 0.02
     float focalLength = 18.147562
     float focusDistance = 400
-    custom uniform vector3d omni:kit:centerOfInterest = (0, 0, -18.4285579738612)
+    custom uniform vector3d omni:kit:centerOfInterest = (0, 0, -14.514009838260929)
     float3 xformOp:rotateXYZ = (48.69141, -3.9438879e-13, 116.94077)
     float3 xformOp:scale = (1, 1, 1)
-    double3 xformOp:translate = (4.369275639662473, 1.873456013642091, 4.518701196460158)
+    double3 xformOp:translate = (1.7479171486931275, 0.5412185542075493, 1.9346520252109112)
     uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
 }
 
