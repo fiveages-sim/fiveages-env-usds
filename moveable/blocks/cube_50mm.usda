@@ -1,0 +1,48 @@
+#usda 1.0
+(
+    defaultPrim = "Cube50mm"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Cube50mm" (
+    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+)
+{
+    bool physics:rigidBodyEnabled = true
+    float physics:mass = 0.05
+    point3f physics:centerOfMass = (0, 0, 0)
+    float3 physics:diagonalInertia = (0.000020833333, 0.000020833333, 0.000020833333)
+
+    def Cube "geometry" (
+        prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+    )
+    {
+        double size = 0.05
+        float3[] extent = [(-0.025, -0.025, -0.025), (0.025, 0.025, 0.025)]
+        color3f[] primvars:displayColor = [(0.8, 0.045, 0.025)]
+        bool physics:collisionEnabled = true
+        rel material:binding:physics = </Cube50mm/contact_material>
+    }
+
+    def Material "contact_material" (
+        prepend apiSchemas = ["PhysicsMaterialAPI"]
+    )
+    {
+        float physics:staticFriction = 0.8
+        float physics:dynamicFriction = 0.7
+        float physics:restitution = 0
+    }
+
+    def Xform "grasp_center" {}
+    def Xform "bottom_center"
+    {
+        double3 xformOp:translate = (0, 0, -0.025)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+    }
+    def Xform "top_center"
+    {
+        double3 xformOp:translate = (0, 0, 0.025)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+    }
+}
