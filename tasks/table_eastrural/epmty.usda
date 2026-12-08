@@ -7,8 +7,8 @@
                 double radius = 5
             }
             dictionary Perspective = {
-                double3 position = (1.7479171486931275, 0.5412185542075493, 1.9346520252109112)
-                double3 target = (-7.9713203238341235, -4.398331790641535, -7.646253304060354)
+                double3 position = (1.7773777593006392, 0.3933591744695979, 1.3379080391026887)
+                double3 target = (-11.317412369265456, -4.135934126604182, -1.4163178239846155)
             }
             dictionary Right = {
                 double3 position = (0, -5, 0)
@@ -81,7 +81,7 @@ def Xform "World"
                 prepend apiSchemas = ["PhysicsCollisionAPI", "PhysxCollisionAPI", "PhysxConvexHullCollisionAPI", "PhysicsMeshCollisionAPI", "PhysicsMaterialAPI", "PhysxMaterialAPI"]
             )
             {
-                uniform token physics:approximation = "convexHull"
+                uniform token physics:approximation = "boundingCube"
                 bool physics:collisionEnabled = 1
                 float physics:dynamicFriction = 1.2
                 float physics:restitution = 0
@@ -151,7 +151,7 @@ def Xform "World"
                 prepend payload = @https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/DigitalTwin/Assets/Warehouse/Storage/Bottles/Plastic/NaturalBostonRound_A/NaturalBostonRoundBottle_A01_PR_NVD_01.usd@
             )
             {
-                rel material:binding = </World/default_environment/EastRural_Table/NaturalBostonRoundBottle_A01_PR_NVD_01/PhysicsMaterial> (
+                rel material:binding:physics = </World/default_environment/EastRural_Table/NaturalBostonRoundBottle_A01_PR_NVD_01/PhysicsMaterial> (
                     bindMaterialAs = "weakerThanDescendants"
                 )
                 bool physics:kinematicEnabled = 0
@@ -167,7 +167,7 @@ def Xform "World"
                     prepend apiSchemas = ["PhysicsCollisionAPI", "PhysxCollisionAPI", "PhysxConvexHullCollisionAPI", "PhysicsMeshCollisionAPI", "MaterialBindingAPI", "PhysicsMaterialAPI", "PhysxMaterialAPI"]
                 )
                 {
-                    rel material:binding = </World/default_environment/EastRural_Table/NaturalBostonRoundBottle_A01_PR_NVD_01/PhysicsMaterial> (
+                    rel material:binding:physics = </World/default_environment/EastRural_Table/NaturalBostonRoundBottle_A01_PR_NVD_01/PhysicsMaterial> (
                         bindMaterialAs = "weakerThanDescendants"
                     )
                     uniform token physics:approximation = "convexHull"
@@ -209,8 +209,11 @@ def Xform "World"
         double3 xformOp:translate = (0.901, 0.075, 0.762)
         uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
 
-        over "_24_bowl"
+        over "_24_bowl" (
+            prepend apiSchemas = ["PhysxSDFMeshCollisionAPI"]
+        )
         {
+            uniform token physics:approximation = "sdf"
             quatf xformOp:orient = (1, 0, 0, 0)
             float3 xformOp:scale = (0.01, 0.01, 0.01)
             double3 xformOp:translate = (-0.09249169048265016, -0.0731968449507403, 0.0775126686001752)
@@ -229,6 +232,13 @@ def Xform "World"
         float3 xformOp:scale = (1, 1, 1)
         double3 xformOp:translate = (0.789445281889286, -0.18499999999999456, 0.8540320378394698)
         uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+        over "_25_mug" (
+            prepend apiSchemas = ["PhysxSDFMeshCollisionAPI"]
+        )
+        {
+            uniform token physics:approximation = "sdf"
+        }
     }
 }
 
@@ -301,7 +311,7 @@ def "Render" (
                 token omni:rtx:wireframe:mode
                 rel orderedVars = </Render/Vars/LdrColor>
                 custom bool overrideClipRange = 0
-                uniform int2 resolution = (1015, 632)
+                uniform int2 resolution = (1122, 907)
             }
 
             def RenderProduct "Replicator" (
@@ -366,10 +376,10 @@ over "OmniverseKit_Persp" (
     float exposure:time = 0.02
     float focalLength = 18.147562
     float focusDistance = 400
-    custom uniform vector3d omni:kit:centerOfInterest = (0, 0, -14.514009838260929)
-    float3 xformOp:rotateXYZ = (48.69141, -3.9438879e-13, 116.94077)
+    custom uniform vector3d omni:kit:centerOfInterest = (0, 0, -14.127058661421454)
+    float3 xformOp:rotateXYZ = (78.75755, -4.35736e-13, 109.07974)
     float3 xformOp:scale = (1, 1, 1)
-    double3 xformOp:translate = (1.7479171486931275, 0.5412185542075493, 1.9346520252109112)
+    double3 xformOp:translate = (1.7773777593006392, 0.3933591744695979, 1.3379080391026887)
     uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
 }
 
@@ -450,7 +460,7 @@ over "OmniverseKit_Top" (
 
 def PhysicsScene "PhysicsScene" (
     delete apiSchemas = ["MjcSceneAPI", "NewtonXpbdSceneAPI"]
-    prepend apiSchemas = ["NewtonSceneAPI", "PhysxSceneAPI", "MjcSceneAPI"]
+    prepend apiSchemas = ["NewtonSceneAPI", "PhysxSceneAPI"]
 )
 {
     uniform token physxScene:broadphaseType = "SAP"
