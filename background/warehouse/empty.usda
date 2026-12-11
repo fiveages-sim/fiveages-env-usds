@@ -72,6 +72,17 @@ def Xform "root" (
         )
         {
         }
+
+        over "Warehouse_Empty_small_realtime"
+        {
+            # Isaac/Props/KLT_Bin/small_KLT_visual_collision.usd is missing on NVIDIA's
+            # simready-cn 6.2 mirror (404), causing Newton to abort on USD composition errors.
+            over "KLT_Bins" (
+                active = false
+            )
+            {
+            }
+        }
     }
 }
 
