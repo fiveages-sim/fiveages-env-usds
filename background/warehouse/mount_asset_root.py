@@ -14,7 +14,7 @@ from __future__ import annotations
 
 import carb
 from omni.behavior.scripting.core import BehaviorScript
-from pxr import Sdf
+from pxr import Sdf, Usd
 
 
 _REL_PATH_KEY = "fasim_asset_root_rel_path"
@@ -36,6 +36,19 @@ def _payload_asset_paths(prim) -> list[str]:
 
 def _join_asset_root(root: str, rel: str) -> str:
     return f"{root.rstrip('/')}/{rel.lstrip('/')}"
+
+
+def _find_background_variant_set(prim):
+    """Return the nearest ancestor VariantSet named 'background' with a selection."""
+    cur = prim.GetParent()
+    while cur and cur.IsValid() and not cur.IsPseudoRoot():
+        vsets = cur.GetVariantSets()
+        if vsets.HasVariantSet("background"):
+            vs = vsets.GetVariantSet("background")
+            if vs.GetVariantSelection():
+                return vs
+        cur = cur.GetParent()
+    return None
 
 
 class MountAssetRoot(BehaviorScript):
@@ -70,7 +83,29 @@ class MountAssetRoot(BehaviorScript):
             carb.log_info(f"MountAssetRoot: already mounted {full} -> {self.prim_path}")
             return
 
-        payloads = prim.GetPayloads()
-        payloads.ClearPayloads()
-        payloads.AddPayload(Sdf.Payload(full))
-        carb.log_info(f"MountAssetRoot: mounted {full} -> {self.prim_path} (was {current})")
+        # Always author onto the Session Layer (never pollute saved scene USDAs),
+        # and scope inside the active `background` variant branch when present so
+        # switching warehouse -> empty cleanly unloads the payload.
+        stage = prim.GetStage()
+        session_layer = stage.GetSessionLayer()
+        prim_path = prim.GetPath()
+        bg_vs = _find_background_variant_set(prim)
+        if bg_vs is not None:
+            with bg_vs.GetVariantEditContext(session_layer):
+                target = stage.OverridePrim(prim_path)
+                payloads = target.GetPayloads()
+                payloads.ClearPayloads()
+                payloads.AddPayload(Sdf.Payload(full))
+            carb.log_info(
+                f"MountAssetRoot: mounted {full} -> {self.prim_path} "
+                f"(session layer, background={bg_vs.GetVariantSelection()})"
+            )
+        else:
+            with Usd.EditContext(stage, session_layer):
+                target = stage.OverridePrim(prim_path)
+                payloads = target.GetPayloads()
+                payloads.ClearPayloads()
+                payloads.AddPayload(Sdf.Payload(full))
+            carb.log_info(
+                f"MountAssetRoot: mounted {full} -> {self.prim_path} (session layer)"
+            )
